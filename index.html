@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding - Interaktív Kódolás</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .interactive-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Vibe Coding</h1>
+        <p>Üdvözöl az interaktív kódolás világában!</p>
+        
+        <div class="interactive-box">
+            <h2>Interaktív Doboz</h2>
+            <p>Kattints a gombokra és nézd meg mi történik!</p>
+            <button onclick="changeBackground()">Háttérszín váltás</button>
+            <button onclick="showMessage()">Üzenet megjelenítése</button>
+            <button onclick="toggleAnimation()">Animáció be/ki</button>
+            <div id="result" class="result"></div>
+        </div>
+        
+        <div class="interactive-box">
+            <h2>Színes világ</h2>
+            <p>GitHub Pages segítségével hosztolva</p>
+            <div id="color-display" style="width: 100px; height: 100px; border-radius: 50%; margin: 20px auto; background: #ff6b6b; transition: all 0.5s ease;"></div>
+        </div>
+    </div>
+    
+    <script>
+        const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#dda0dd', '#98d8c8'];
+        let currentColorIndex = 0;
+        let animationActive = false;
+        
+        function changeBackground() {
+            currentColorIndex = (currentColorIndex + 1) % colors.length;
+            document.body.style.background = `linear-gradient(135deg, ${colors[currentColorIndex]} 0%, ${colors[(currentColorIndex + 1) % colors.length]} 100%)`;
+            document.getElementById('color-display').style.background = colors[currentColorIndex];
+            document.getElementById('result').innerHTML = `Új szín: ${colors[currentColorIndex]}`;
+        }
+        
+        function showMessage() {
+            const messages = [
+                '🎉 Szuper munka!',
+                '💡 Kreatív vagy!',
+                '🚀 Folytatsd így!',
+                '⭐ Fantasztikus!',
+                '🎨 Művészi!'
+            ];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('result').innerHTML = randomMessage;
+        }
+        
+        function toggleAnimation() {
+            const colorDisplay = document.getElementById('color-display');
+            animationActive = !animationActive;
+            
+            if (animationActive) {
+                colorDisplay.style.animation = 'spin 2s linear infinite';
+                document.getElementById('result').innerHTML = '🌀 Animáció bekapcsolva!';
+            } else {
+                colorDisplay.style.animation = 'none';
+                document.getElementById('result').innerHTML = '⏸️ Animáció kikapcsolva!';
+            }
+        }
+        
+        // CSS animáció hozzáadása
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
